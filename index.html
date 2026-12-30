@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كافيه ليلي — المنيو</title>
+<meta name="description" content="كافيه ليلي — قهوة مختصة، مشروبات باردة وعصائر طازة وحلويات. المنيو الكامل بالأسعار. شبين الكوم – المنوفية.">
+<meta name="theme-color" content="#0B0908">
+<meta property="og:title" content="كافيه ليلي — المنيو">
+<meta property="og:description" content="قهوة مختصة، مشروبات باردة وحلويات. المنيو الكامل بالأسعار.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0908'/%3E%3Cpath d='M18 24h22v10a11 11 0 0 1-11 11h0a11 11 0 0 1-11-11z' fill='none' stroke='%23E3B071' stroke-width='3.2' stroke-linejoin='round'/%3E%3Cpath d='M40 27h5a5 5 0 0 1 0 10h-5' fill='none' stroke='%23E3B071' stroke-width='3.2'/%3E%3Cpath d='M22 17c0 2-2 3-2 5M30 16c0 2-2 3-2 5' stroke='%23E3B071' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=El+Messiri:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0908;
+    --bg-2:#100D0B;
+    --card:#161210;
+    --line:rgba(227,176,113,.16);
+    --line-strong:rgba(227,176,113,.32);
+    --gold:#E3B071;
+    --gold-2:#F6D6A8;
+    --gold-deep:#C08B4E;
+    --text:#F7F1E8;
+    --muted:#B4A392;
+    --radius:20px;
+    --shadow:0 18px 40px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+    font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:84px;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--gold);color:#1a1109}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:fixed;inset-inline:0;top:0;z-index:60;
+    display:flex;align-items:center;gap:14px;
+    padding:10px clamp(14px,4vw,32px);
+    background:linear-gradient(180deg,rgba(11,9,8,.88),rgba(11,9,8,.35) 70%,transparent);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    transition:background .3s ease,border-color .3s ease;
+    border-bottom:1px solid transparent;
+  }
+  .topbar.solid{background:rgba(11,9,8,.92);border-bottom-color:var(--line)}
+  .brand{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+  .brand svg{width:26px;height:26px;flex:0 0 auto}
+  .brand b{font-family:'El Messiri',serif;font-size:19px;font-weight:700;letter-spacing:.2px}
+  .nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;padding:2px}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{
+    flex:0 0 auto;font-size:13.5px;font-weight:600;color:var(--muted);
+    padding:7px 13px;border-radius:999px;border:1px solid transparent;white-space:nowrap;
+    transition:color .2s,border-color .2s,background .2s;
+  }
+  .nav a.active,.nav a:hover{color:var(--gold-2);border-color:var(--line-strong);background:rgba(227,176,113,.08)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:94svh;display:flex;align-items:flex-end;isolation:isolate;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;z-index:-2}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 40%;filter:brightness(.62) saturate(1.08)}
+  .hero::after{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:
+      radial-gradient(120% 70% at 80% 0%,rgba(192,139,78,.18),transparent 60%),
+      linear-gradient(180deg,rgba(11,9,8,.72) 0%,rgba(11,9,8,.35) 35%,rgba(11,9,8,.86) 78%,var(--bg) 100%);
+  }
+  .hero-in{width:100%;padding:0 clamp(18px,6vw,64px) clamp(34px,7vw,64px);max-width:820px}
+  .kicker{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:12.5px;font-weight:700;letter-spacing:.22em;color:var(--gold);
+    text-transform:uppercase;margin-bottom:14px;
+  }
+  .kicker::before{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+  .hero h1{
+    margin:0 0 10px;font-family:'El Messiri',serif;font-weight:700;
+    font-size:clamp(46px,14vw,96px);line-height:1.05;letter-spacing:-.5px;
+    background:linear-gradient(180deg,#FFF6E6 8%,#F0C68C 48%,#C08B4E 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 6px 24px rgba(0,0,0,.5));
+  }
+  .hero .tag{margin:0;color:#E8DCCB;font-size:clamp(15px,4.2vw,19px);font-weight:600;max-width:34ch}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0 26px}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:13px;font-weight:600;color:#EADFCF;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+    padding:8px 13px;border-radius:999px;backdrop-filter:blur(6px);
+  }
+  .chip svg{width:15px;height:15px;color:var(--gold)}
+  .cta{display:flex;flex-wrap:wrap;gap:11px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    padding:14px 24px;border-radius:999px;font-family:inherit;font-size:15.5px;font-weight:700;
+    border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .25s ease,background .2s;
+  }
+  .btn:active{transform:scale(.975)}
+  .btn svg{width:19px;height:19px}
+  .btn-gold{background:linear-gradient(180deg,#F3CD97,#D9A05F);color:#24150A;box-shadow:0 12px 28px rgba(217,160,95,.28)}
+  .btn-ghost{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.18);color:var(--text)}
+  .btn-ghost:hover{background:rgba(255,255,255,.1)}
+
+  /* ---------- sections ---------- */
+  .wrap{width:min(1240px,100%);margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}
+  .sec{padding:clamp(46px,8vw,86px) 0 0}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+  .sec-head .no{
+    font-family:'El Messiri',serif;font-size:13px;font-weight:700;letter-spacing:.2em;
+    color:var(--gold);opacity:.85;display:block;margin-bottom:6px;
+  }
+  .sec-head h2{
+    margin:0;font-family:'El Messiri',serif;font-weight:700;
+    font-size:clamp(25px,6.4vw,36px);letter-spacing:-.2px;
+  }
+  .sec-head .count{font-size:13px;color:var(--muted);white-space:nowrap;padding-bottom:6px}
+  .rule{height:1px;background:linear-gradient(90deg,var(--line-strong),transparent);margin-bottom:26px}
+
+  .grid{display:grid;gap:14px;grid-template-columns:1fr}
+  @media(min-width:560px){.grid{grid-template-columns:repeat(2,1fr);gap:16px}}
+  @media(min-width:920px){.grid{grid-template-columns:repeat(3,1fr);gap:20px}}
+  @media(min-width:1200px){.grid{grid-template-columns:repeat(4,1fr)}}
+
+  .item{
+    position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow);
+    transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .3s,box-shadow .3s;
+  }
+  @media(hover:hover){
+    .item:hover{transform:translateY(-4px);border-color:var(--line-strong);box-shadow:0 22px 46px rgba(0,0,0,.55)}
+    .item:hover .thumb img{transform:scale(1.06)}
+  }
+  .thumb{position:relative;aspect-ratio:4/3;overflow:hidden;background:#0e0b0a}
+  .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+  .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,8,7,.55))}
+  .body{padding:13px 15px 16px}
+  .row{display:flex;align-items:baseline;gap:8px}
+  .row h3{margin:0;font-size:16.5px;font-weight:700;letter-spacing:-.1px}
+  .dots{flex:1 1 auto;border-bottom:1px dotted rgba(227,176,113,.32);transform:translateY(-4px);min-width:10px}
+  .price{font-weight:800;font-size:17px;color:var(--gold-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .price .cur{font-size:11px;font-weight:700;color:var(--muted);margin-inline-start:4px}
+  .desc{margin:3px 0 0;font-size:13px;line-height:1.75;color:var(--muted)}
+
+  /* ---------- info ---------- */
+  .info{margin-top:clamp(52px,9vw,92px);padding:clamp(26px,5vw,44px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(227,176,113,.045),transparent)}
+  .info-grid{display:grid;gap:14px;grid-template-columns:1fr}
+  @media(min-width:700px){.info-grid{grid-template-columns:repeat(3,1fr)}}
+  .info-card{display:flex;gap:13px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.02)}
+  .info-card svg{width:22px;height:22px;color:var(--gold);flex:0 0 auto;margin-top:2px}
+  .info-card h4{margin:0 0 3px;font-size:15px;font-weight:700}
+  .info-card p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.7}
+
+  footer{padding:34px 0 10px;text-align:center}
+  footer .fbrand{font-family:'El Messiri',serif;font-size:21px;font-weight:700;color:var(--gold-2);margin-bottom:8px}
+  footer p{margin:4px 0;font-size:12.5px;color:var(--muted);line-height:1.8}
+  footer .fine{font-size:11.5px;opacity:.75;max-width:52ch;margin-inline:auto}
+
+  /* ---------- dock ---------- */
+  .dock{
+    position:fixed;inset-inline:0;bottom:0;z-index:70;display:flex;gap:10px;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,rgba(11,9,8,0),rgba(11,9,8,.94) 38%);
+  }
+  .dock .btn{flex:1;padding:13px 10px;font-size:15px}
+  @media(min-width:861px){.dock{display:none}body{padding-bottom:0}}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
+    background:rgba(24,18,14,.97);border:1px solid var(--line-strong);color:var(--text);
+    padding:11px 18px;border-radius:14px;font-size:13.5px;font-weight:600;
+    opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:90;white-space:nowrap;max-width:92vw
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .thumb img{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar" id="topbar">
+  <a class="brand" href="#top" aria-label="كافيه ليلي">
+    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <path d="M18 24h22v10a11 11 0 0 1-11 11h0a11 11 0 0 1-11-11z" stroke="#E3B071" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M40 27h5a5 5 0 0 1 0 10h-5" stroke="#E3B071" stroke-width="3.4"/>
+      <path d="M22 17c0 2-2 3-2 5M30 16c0 2-2 3-2 5" stroke="#E3B071" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+    <b>كافيه ليلي</b>
+  </a>
+  <nav class="nav" aria-label="أقسام المنيو">
+    <a href="#hot">قهوة ساخنة</a>
+    <a href="#cold">قهوة باردة</a>
+    <a href="#juice">مشروبات وعصائر</a>
+    <a href="#sweet">حلويات</a>
+  </nav>
+</div>
+
+<header class="hero" id="top">
+  <div class="hero-bg"><img src="img/hero.jpg" alt="داخل كافيه ليلي" width="1600" height="1000" fetchpriority="high"></div>
+  <div class="hero-in">
+    <span class="kicker">منيو الكافيه</span>
+    <h1>كافيه ليلي</h1>
+    <p class="tag">قهوة مختصة، حلويات طازة، ومكان هادي تقعد فيه لآخر الليل.</p>
+    <div class="hero-meta">
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>يومياً ٩ صباحاً – ٢ بعد منتصف الليل</span>
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6"/></svg>شبين الكوم – المنوفية</span>
+    </div>
+    <div class="cta">
+      <button class="btn btn-gold" data-demo="whatsapp" type="button">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.06c-.24.68-1.4 1.3-1.94 1.35-.5.05-.98.23-3.3-.69-2.78-1.1-4.55-3.94-4.69-4.13-.14-.19-1.12-1.49-1.12-2.84 0-1.35.71-2.01.96-2.29.25-.28.54-.35.72-.35.18 0 .36 0 .52.01.17.01.39-.06.61.47.23.55.78 1.9.85 2.04.07.14.11.3.02.48-.09.19-.14.3-.28.47-.14.16-.29.36-.42.48-.14.14-.28.29-.12.57.16.28.72 1.19 1.55 1.93 1.07.95 1.97 1.25 2.25 1.39.28.14.44.12.6-.07.17-.19.7-.81.88-1.09.19-.28.37-.23.62-.14.25.09 1.6.75 1.87.89.28.14.46.21.53.33.07.12.07.68-.17 1.36z"/></svg>
+        اطلب على واتساب
+      </button>
+      <button class="btn btn-ghost" data-demo="call" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+        اتصل بينا
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="sec" id="hot">
+    <div class="sec-head reveal">
+      <div><span class="no">01</span><h2>قهوة ساخنة</h2></div>
+      <span class="count">٨ أصناف</span>
+    </div>
+    <div class="rule"></div>
+    <div class="grid">
+      <article class="item reveal">
+        <div class="thumb"><img src="img/espresso.jpg" alt="إسبريسو" loading="lazy" width="760" height="570"></div>
+        <div class="body">
+          <div class="row"><h3>إسبريسو</h3><span class="dots"></span><span class="price">60<span class="cur">ج.م</span></span></div>
+          <p class="desc">شوت مركز من بن مختص، كريما ذهبية وقلب دافي.</p>
+        </div>
+      </article>
+      <article class="item reveal">
+        <div class="thumb"><img src="img/turkish.jpg" alt="قهوة تركي" loading="lazy" width="760" height="570"></div>
+        <div class="body">
+          <div class="row"><h3>قهوة تركي</h3><span class="dots"></span><span class="price">55<span class="cur">ج.م</span></span></div>
+          <p class="desc">بتتحضّر على النار، مظبوط سادة أو بحليب.</p>
+        </div>
+      </article>
+      <article class="item reveal">
+        <div class="thumb"><img src="img/cappuccino.jpg" alt="كابتشينو" loading="lazy" width="760" height="570"></div>
+        <div class="body">
+          <div class="row"><h3>كابتشينو كلاسيك</h3><span class="dots"></span><span class="price">95<span class="cur">ج.م</span></span></div>
+          <p class="desc">إسبريسو مع رغوة لبن حريرية ورشة كاكاو.</p>
+        </div>
+      </article>
+      <article class="item reveal">
+        <div class="thumb"><img src="img/latte.jpg" alt="لاتيه" loading="lazy" width="760" height="570"></div>
+        <div class="body">
+          <div class="row"><h3>لاتيه</h3><span class="dots"></span><span class="price">105<span class="cur">ج.م</span></span></div>
+          <p class="desc">لبن مبخّر بنسب متوازنة ولمسة فن لاتيه.</p>
+        </div>
+      </article>
+      <article class="item reveal">
+        <div class="thumb"><img src="img/flatwhite.jpg" alt="فلات وايت" loading="lazy" width="760" height="570"></div>
+        <div class="body">
+          <div class="row"><h3>فلات وايت</h3><span class="dots"></span><span class="price">115<span class="cur">ج.م</span></span></div>
+          <p class="desc">إسبريسو مضاعف ولبن مخملي في كوب صغير.</p>
+        </div>
+      </article>
+      <article class="item reveal">
+        <div class="thumb"><img src="img/mocha.jpg" alt="موكا ساخن" loading="lazy" width="760" height="570"></div>
+        <div class="body">
+          <div class="row"><h3>موكا ساخن</h3><span class="dots"></span><span class="price">110<span class="cur">ج.م</span></span></div>
+          <p class="desc">شوكولاتة غامقة مع إسبريسو وحليب مبخّر.</p>
+        </div>
+      </article>
+      <article class="item reveal">
+        <div class="thumb"><img src="img/hotchoc.jpg" alt="هوت شوكليت" loading="lazy" width="760" height="570"></div>
+        <div class="body">
+          <div class="row"><h3>هوت شوكليت</h3><span class="dots"></span><span class="price">90<span class="cur">ج.م</span></span></div>
+          <p class="desc">شوكولاتة سايحة وكريمة مخفوقة على الوش.</p>
+        </div>
+      </article>
+      <article class="item reveal">
+        <div class="thumb"><img src="img/hazelnut.jpg" alt="قهوة بندق" loading="lazy" width="760" height="570"></div>
+        <div class="body">
+          <div class="row"><h3>قهوة بندق</h3><span class="dots"></span><span class="price">120<span class="cur">ج.م</span></span></div>
+          <p class="desc">لاتيه بندق محمّص، حلاوة خفيفة في الآخر.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="cold">
+    <div class="sec-head reveal">
+      <div><span class="no">02</span><h2>قهوة باردة</h2></div>
+      <span class="count">٨ أصناف</span>
+    </div>
+    <div class="rule"></div>
+    <div class="grid">
+      <article class="item reveal">
+        <div class="thumb"><img src="img/icedlatte.jpg" alt="آيس لاتيه" loading="lazy" width="760" height="570"></div>
+        <div class="body">
+          <div class="row"><h3>آيس لاتيه</h3><span class="dots"></span><span class="price">100<span class="cur">ج.م</span></span></div>
+          <p class="desc">إسبريسو بارد على تلج وحليب، منعش جداً.</p>
+        </div>
+      </article>
+      <article class="item reveal">
+        <div class="thumb"><img src="img/icedcoffee.jpg" alt="آيس كوفي" loading="lazy" width="760" height="570"></div>
+        <div class="body">
+          <div class="row"><h3>آيس كوفي</h3><span class="dots"></span><span class="price">100<span class="cur">ج.م</span></span></div>
+          <p class="desc">قهوة مثلجة غامقة، طعم البن واضح.</p>
+        </div>
+      </article>
+      <article class="item reveal">
+        <div class="thumb"><img src="img/icedmocha.jpg" alt="آيس موكا" loading="lazy" width="760" height="570"></div>
+        <div class="body">
+          <div class="row"><h3>آيس موكا</h3><span class="dots"></span><span class="price">105<span class="cur">ج.م</span></span></div>
+          <p class="desc">قهوة وشوكولاتة على تلج مع كريمة.</p>
+        </div>
+      </article>
+      <article class="item reveal">
+        <div class="thumb"><img src="img/spanish.jpg" alt="آيس سبانيش لاتيه" loading="lazy" width="760" height="570"></div>
+        <div class="body">
+          <div class="row"><h3>آيس سبانيش لاتيه</h3><span class="dots"></span><span class="price">115<span class="cur">ج.م</span></span></div>
+          <p class="desc">إسبريسو مع لبن مكثّف محلّى، حلاوة متوازنة.</p>
+        </div>
+      </article>
+      <article class="item reveal">
+        <div class="thumb"><img src="img/frappecaramel.jpg" alt="فرابيه كراميل" loading="lazy" width="760" height="570"></div>
+        <div class="body">
+          <div class="row"><h3>فرابيه كراميل</h3><span class="dots"></span><span class="price">105<span class="cur">ج.م</span></span></div>
+          <p class="desc">قهوة مخفوقة مع كراميل وكريمة مخفوقة.</p>
+        </div>
+      </article>
+      <article class="item reveal">
+        <div class="thumb"><img src="img/frappuccino.jpg" alt="فرابتشينو" loading="lazy" width="760" height="570"></div>
+        <div class="body">
+          <div class="row"><h3>فرابتشينو</h3><span class="dots"></span><span class="price">120<span class="cur">ج.م</span></span></div>
+          <p class="desc">مخفوق بارد بالكريمة ورشة كاكاو.</p>
+        </div>
+      </article>
+      <article class="item reveal">
+        <div class="thumb"><img src="img/chocshake.jpg" alt="ميلك شيك شوكولاتة" loading="lazy" width="760" height="570"></div>
+        <div class="body">
+          <div class="row"><h3>ميلك شيك شوكولاتة</h3><span class="dots"></span><span class="price">100<span class="cur">ج.م</span></span></div>
+          <p class="desc">شوكولاتة ولبن وآيس كريم، تقيل ومظبوط.</p>
+        </div>
+      </article>
+      <article class="item reveal">
+        <div class="thumb"><img src="img/strawshake.jpg" alt="ميلك شيك فراولة" loading="lazy" width="760" height="570"></div>
+        <div class="body">
+          <div class="row"><h3>ميلك شيك فراولة</h3><span class="dots"></span><span class="price">100<span class="cur">ج.م</span></span></div>
+          <p class="desc">فراولة طازة مع لبن وآيس كريم.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="juice">
+    <div class="sec-head reveal">
+      <div><span class="no">03</span><h2>مشروبات وعصائر</h2></div>
+      <span class="count">٨ أصناف</span>
+    </div>
+    <div class="rule"></div>
+    <div class="grid">
+      <article class="item reveal">
+        <div class="thumb"><img src="img/mango.jpg" alt="عصير مانجو" loading="lazy" width="760" height="570"></div>
+        <div class="body">
+          <div class="row"><h3>عصير مانجو</h3><span class="dots"></span><span class="price">100<span class="cur">ج.م</span></span></div>
+          <p class="desc">مانجو طبيعي تقيل، من غير سكر زيادة.</p>
+        </div>
+      </article>
+      <article class="item reveal">
+        <div class="thumb"><img src="img/orange.jpg" alt="عصير برتقال" loading="lazy" width="760" height="570"></div>
+        <div class="body">
+          <div class="row"><h3>عصير برتقال</h3><span class="dots"></span><span class="price">85<span class="cur">ج.م</span></span></div>
+          <p class="desc">برتقال معصور في اللحظة، طازة.</p>
+        </div>
+      </article>
+      <article class="item reveal">
+        <div class="thumb"><img src="img/lemonmint.jpg" alt="ليمون بالنعناع" loading="lazy" width="760" height="570"></div>
+        <div class="body">
+          <div class="row"><h3>ليمون بالنعناع</h3><span class="dots"></span><span class="price">85<span class="cur">ج.م</span></span></div>
+          <p class="desc">ليمون ونعناع بلدي، ساقع وخفيف.</p>
+        </div>
+      </article>
+      <article class="item reveal">
+        <div class="thumb"><img src="img/mojito.jpg" alt="موهيتو نعناع" loading="lazy" width="760" height="570"></div>
+        <div class="body">
+          <div class="row"><h3>موهيتو نعناع</h3><span class="dots"></span><span class="price">95<span class="cur">ج.م</span></span></div>
+          <p class="desc">ليمون، نعناع، وصودا باردة على تلج.</p>
+        </div>
+      </article>
+      <article class="item reveal">
+        <div class="thumb"><img src="img/strawjuice.jpg" alt="عصير فراولة" loading="lazy" width="760" height="570"></div>
+        <div class="body">
+          <div class="row"><h3>عصير فراولة</h3><span class="dots"></span><span class="price">85<span class="cur">ج.م</span></span></div>
+          <p class="desc">فراولة طازة مضروبة في اللحظة.</p>
+        </div>
+      </article>
+      <article class="item reveal">
+        <div class="thumb"><img src="img/peach.jpg" alt="عصير خوخ" loading="lazy" width="760" height="570"></div>
+        <div class="body">
+          <div class="row"><h3>عصير خوخ</h3><span class="dots"></span><span class="price">85<span class="cur">ج.م</span></span></div>
+          <p class="desc">خوخ طبيعي، طعم حلو وهادي.</p>
+        </div>
+      </article>
+      <article class="item reveal">
+        <div class="thumb"><img src="img/avocado.jpg" alt="عصير أفوكادو" loading="lazy" width="760" height="570"></div>
+        <div class="body">
+          <div class="row"><h3>عصير أفوكادو</h3><span class="dots"></span><span class="price">150<span class="cur">ج.م</span></span></div>
+          <p class="desc">أفوكادو كريمي باللبن، يتقدم بارد.</p>
+        </div>
+      </article>
+      <article class="item reveal">
+        <div class="thumb"><img src="img/banana.jpg" alt="موز باللبن" loading="lazy" width="760" height="570"></div>
+        <div class="body">
+          <div class="row"><h3>موز باللبن</h3><span class="dots"></span><span class="price">90<span class="cur">ج.م</span></span></div>
+          <p class="desc">موز ولبن طبيعي، تقيل ومشبّع.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="sweet">
+    <div class="sec-head reveal">
+      <div><span class="no">04</span><h2>حلويات</h2></div>
+      <span class="count">٨ أصناف</span>
+    </div>
+    <div class="rule"></div>
+    <div class="grid">
+      <article class="item reveal">
+        <div class="thumb"><img src="img/cheesecake.jpg" alt="تشيز كيك" loading="lazy" width="760" height="570"></div>
+        <div class="body">
+          <div class="row"><h3>تشيز كيك</h3><span class="dots"></span><span class="price">130<span class="cur">ج.م</span></span></div>
+          <p class="desc">طبقة جبن كريمي على بسكوت زبدة.</p>
+        </div>
+      </article>
+      <article class="item reveal">
+        <div class="thumb"><img src="img/brownie.jpg" alt="براوني شوكولاتة" loading="lazy" width="760" height="570"></div>
+        <div class="body">
+          <div class="row"><h3>براوني شوكولاتة</h3><span class="dots"></span><span class="price">110<span class="cur">ج.م</span></span></div>
+          <p class="desc">براوني سخن من جوه وصوص شوكولاتة.</p>
+        </div>
+      </article>
+      <article class="item reveal">
+        <div class="thumb"><img src="img/tiramisu.jpg" alt="تيراميسو" loading="lazy" width="760" height="570"></div>
+        <div class="body">
+          <div class="row"><h3>تيراميسو</h3><span class="dots"></span><span class="price">120<span class="cur">ج.م</span></span></div>
+          <p class="desc">قهوة ومسكربوني وكاكاو، وصفة إيطالية.</p>
+        </div>
+      </article>
+      <article class="item reveal">
+        <div class="thumb"><img src="img/croissant.jpg" alt="كرواسون" loading="lazy" width="760" height="570"></div>
+        <div class="body">
+          <div class="row"><h3>كرواسون</h3><span class="dots"></span><span class="price">65<span class="cur">ج.م</span></span></div>
+          <p class="desc">كرواسون زبدة طازة، يتقدم سخن.</p>
+        </div>
+      </article>
+      <article class="item reveal">
+        <div class="thumb"><img src="img/waffle.jpg" alt="وافل نوتيلا" loading="lazy" width="760" height="570"></div>
+        <div class="body">
+          <div class="row"><h3>وافل نوتيلا</h3><span class="dots"></span><span class="price">140<span class="cur">ج.م</span></span></div>
+          <p class="desc">وافل مقرمش بنوتيلا وفراولة.</p>
+        </div>
+      </article>
+      <article class="item reveal">
+        <div class="thumb"><img src="img/pancake.jpg" alt="بان كيك بالعسل" loading="lazy" width="760" height="570"></div>
+        <div class="body">
+          <div class="row"><h3>بان كيك بالعسل</h3><span class="dots"></span><span class="price">95<span class="cur">ج.م</span></span></div>
+          <p class="desc">بان كيك هش مع عسل وزبدة.</p>
+        </div>
+      </article>
+      <article class="item reveal">
+        <div class="thumb"><img src="img/cookies.jpg" alt="كوكيز شوكولاتة" loading="lazy" width="760" height="570"></div>
+        <div class="body">
+          <div class="row"><h3>كوكيز شوكولاتة</h3><span class="dots"></span><span class="price">45<span class="cur">ج.م</span></span></div>
+          <p class="desc">كوكيز طري بقطع شوكولاتة سايحة.</p>
+        </div>
+      </article>
+      <article class="item reveal">
+        <div class="thumb"><img src="img/kunafa.jpg" alt="كنافة بالقشطة" loading="lazy" width="760" height="570"></div>
+        <div class="body">
+          <div class="row"><h3>كنافة بالقشطة</h3><span class="dots"></span><span class="price">120<span class="cur">ج.م</span></span></div>
+          <p class="desc">كنافة سخنة بالقشطة وشربات خفيف.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="info">
+    <div class="info-grid">
+      <div class="info-card reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>
+        <div><h4>المواعيد</h4><p>يومياً من ٩ صباحاً لـ ٢ بعد منتصف الليل<br>الجمعة بنفتح ١ الظهر</p></div>
+      </div>
+      <div class="info-card reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <div><h4>المكان</h4><p>شبين الكوم – المنوفية<br>أول شارع الجامعة، الدور الأرضي</p></div>
+      </div>
+      <div class="info-card reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+        <div><h4>للطلب والحجز</h4><p>واتساب: ٠١X XXXX XXXX<br>تليفون: ٠١X XXXX XXXX</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="fbrand">كافيه ليلي</div>
+    <p>الأسعار بالجنيه المصري وتشمل الضريبة · المنيو قابل للتغيير</p>
+    <p class="fine">صور الأصناف من Unsplash بترخيص يسمح بالاستخدام التجاري.</p>
+    <p class="fine">© 2026 كافيه ليلي — شبين الكوم، المنوفية</p>
+  </footer>
+</main>
+
+<div class="dock">
+  <button class="btn btn-gold" data-demo="whatsapp" type="button">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.06c-.24.68-1.4 1.3-1.94 1.35-.5.05-.98.23-3.3-.69-2.78-1.1-4.55-3.94-4.69-4.13-.14-.19-1.12-1.49-1.12-2.84 0-1.35.71-2.01.96-2.29.25-.28.54-.35.72-.35.18 0 .36 0 .52.01.17.01.39-.06.61.47.23.55.78 1.9.85 2.04.07.14.11.3.02.48-.09.19-.14.3-.28.47-.14.16-.29.36-.42.48-.14.14-.28.29-.12.57.16.28.72 1.19 1.55 1.93 1.07.95 1.97 1.25 2.25 1.39.28.14.44.12.6-.07.17-.19.7-.81.88-1.09.19-.28.37-.23.62-.14.25.09 1.6.75 1.87.89.28.14.46.21.53.33.07.12.07.68-.17 1.36z"/></svg>
+    واتساب
+  </button>
+  <button class="btn btn-ghost" data-demo="call" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+    اتصل
+  </button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var topbar = document.getElementById('topbar');
+  var onScroll = function(){
+    if (window.scrollY > 40) topbar.classList.add('solid'); else topbar.classList.remove('solid');
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.12, rootMargin:'0px 0px -6% 0px'}) : null;
+
+  var els = document.querySelectorAll('.reveal');
+  for (var i=0;i<els.length;i++){
+    if (io){
+      els[i].style.transitionDelay = ((i % 4) * 55) + 'ms';
+      io.observe(els[i]);
+    } else {
+      els[i].classList.add('in');
+    }
+  }
+
+  var toast = document.getElementById('toast'), tt;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(tt);
+    tt = setTimeout(function(){ toast.classList.remove('show'); }, 2600);
+  }
+
+  var demoBtns = document.querySelectorAll('[data-demo]');
+  for (var j=0;j<demoBtns.length;j++){
+    demoBtns[j].addEventListener('click', function(e){
+      e.preventDefault();
+      showToast('ده رقم تجريبي — هيتم وضع رقم الكافيه هنا');
+    });
+  }
+
+  var links = document.querySelectorAll('.nav a');
+  var sections = [];
+  for (var k=0;k<links.length;k++){
+    var id = links[k].getAttribute('href').slice(1);
+    var s = document.getElementById(id);
+    if (s) sections.push({el:s, link:links[k]});
+  }
+  if ('IntersectionObserver' in window && sections.length){
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        for (var m=0;m<sections.length;m++){
+          sections[m].link.classList.toggle('active', sections[m].el === en.target);
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ spy.observe(s.el); });
+  }
+})();
+</script>
+</body>
+</html>
